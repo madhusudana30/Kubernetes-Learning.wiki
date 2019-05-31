@@ -150,8 +150,92 @@ if docker file is in different location provide -f option while building an imag
 * `ps axu ` displays all running process in the container.
 
 
+**EXAMPLES:**
 
 
+
+* yum install docker
+* service docker start
+
+* Create Docker File
+
+* vi Dockerfile
+
+*  FROM centos:7
+
+
+* Build Docker Image:
+
+* docker build -t openldapimage .
+
+
+* [root@angularmachine Downloads]# docker build -t  openldapimage .
+* Sending build context to Docker daemon 176.6 MB
+* Step 1/1 : FROM centos:7
+* Trying to pull repository docker.io/library/centos ... 
+* 7: Pulling from docker.io/library/centos
+* 8ba884070f61: Pull complete 
+* Digest: sha256:b5e66c4651870a1ad435cd75922fe2cb943c9e973a9673822d1414824a1d0475
+* Status: Downloaded newer image for docker.io/centos:7
+*  ---> 9f38484d220f
+* Successfully built 9f38484d220f
+
+* Start Docker image with bash command
+
+* it is for interactive mode
+
+* docker run -it 9f38484d220f bash
+
+* docker cp openldap-2.4.47 de588d2e6f74ff795ce15abd0e8e8826b2e4a70a332a9f04f923709222a46e07:/home/openldap-2.4.47
+
+
+
+* COPY Contents from/To Docker Container
+
+* https://stackoverflow.com/questions/22907231/copying-files-from-host-to-docker-container
+
+* The cp command can be used to copy files. One specific file can be copied like:
+
+* docker cp foo.txt mycontainer:/foo.txt
+* docker cp mycontainer:/foo.txt foo.txt
+* For emphasis, mycontainer is a container ID, not an image ID.
+
+* Multiple files contained by the folder src can be copied into the target folder using:
+
+* docker cp src/. mycontainer:/target
+* docker cp mycontainer:/src/. target
+* Reference: Docker CLI docs for cp
+
+* In Docker versions prior to 1.8 it was only possible to copy files from a container to the host. Not from the host to a container.
+
+
+* docker ps -a
+* CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                       PORTS               NAMES
+* 128de889d173        9f38484d220f        "bash"              2 minutes ago       Exited (0) 2 minutes ago                         kickass_jones
+* de588d2e6f74        9f38484d220f        "bash"              3 minutes ago       Exited (0) 3 minutes ago                         elastic_clarke
+* 26ed3e64b217        9f38484d220f        "bash"              7 minutes ago       Exited (130) 3 minutes ago                       pedantic_easley
+* bd54200017b4        9f38484d220f        "/bin/bash"         7 minutes ago       Up 7 minutes                                     serene_joliot
+* 903349c074ae        9f38484d220f        "bash"              9 minutes ago       Up 9 minutes                                     lucid_engelbart
+
+
+* https://www.youtube.com/watch?v=7tGcnOvRQ9o
+
+
+* working cp:
+
+* docker run -it --name openldapimage 9f38484d220f /bin/bash
+
+* copy text file from docker image to current directory.
+
+* docker cp openldapimage:/home/test.txt .
+
+* Copy tar file from vm to docker image
+* docker cp  openldap-2.4.47.tgz openldapimage:/home/
+* docker ps 
+
+* docker start openldapimage
+
+* docker exec -it openldapimage /bin/bash
 
 
 
