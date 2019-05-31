@@ -1,3 +1,13 @@
+**Install Docker in Linux and Run the Daemon**
+
+`sudo su `
+
+`yum install docker `
+
+`service docker start`
+
+**Docker Fundamentals**
+
 * Docker runs on Container based Management.
 
 * Docker Client -Server Architecture:
