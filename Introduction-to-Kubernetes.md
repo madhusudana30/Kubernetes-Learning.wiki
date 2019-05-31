@@ -97,5 +97,53 @@ if docker file is in different location provide -f option while building an imag
 * Each time docker executes an instruction it builds a new image layer.
 
 * If there is no change in instruction, next time Docker executes an instruction it reuses the image layer.
- 
+** Specify No Cache Instruction**
+**--no-cache=true to avoid caching.**
+
+**Copy Instructions**
+* Copy instruction copies files or Directories from build context and adds them to  the file system of Docker Container.
+
+* touch abc.txt
+* vi Dockerfile
+* COPY abc.txt /src/abc.txt
+
+* docker build -t username/imagename .
+
+* successfully build image id:
+
+* docker run -t image id to enter into docker file system of container.
+* cd src
+* ls
+
+* ADD instruction is similar to COPY but ADD can download from internet and unpack compressed files.
+
+**PUSH Docker Image to Docker hub**
+* https://hub.docker.com
+* signup for docker hub account.
+
+> official images are preferred.
+
+* User always version instead of latest tag of image.
+* User docker hub credentials to push image to docker hub.
+
+**Containerize the Simple Web Application**
+
+
+*** see ip address of docker machine**
+
+* docker-machine ls
+
+**Run commands inside the Running Docker container **
+
+* docker exec -t containerId bash(which command to run)
+
+* `ps axu ` displays all running process in the container.
+
+
+
+
+
+
+
+
 
